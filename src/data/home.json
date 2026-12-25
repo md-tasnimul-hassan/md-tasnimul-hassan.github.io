@@ -1,14 +1,18 @@
 {
   "name": "Md. Tasnimul Hassan",
-  "title": "EEE Sophomore | AI/ML Enthusiast",
+  "title": "EEE Junior | AI/ML Enthusiast",
   "intro": [
-    "Hello, I am Md. Tasnimul Hassan. An undergraduate student in Electrical and Electronic Engineering at Bangladesh University of Engineering and Technology (BUET) .",
-    "I have a strong passion for AI and Machine Learning. Currently learning ML and doing hands on projects.",
-    "Beyond technology, I enjoy reading books or taking walks ."
+    "Hello, I am Md. Tasnimul Hassan. A third year undergraduate student in Electrical and Electronic Engineering at Bangladesh University of Engineering and Technology (BUET) .",
+    "I'm open to short-term industrial training or attachments to get practical industry exposure, and I'm looking to get involved in research projects as I move further into my degree.",
+    "When I'm away from my desk, I like reading fiction and taking walks."
   ],
-  "focus": "Machine Learning",
+  "focus": "Deep Learning",
   "heroImage": "/hero.jpg",
   "news": [
+    {
+      "date": "December 2026",
+      "content": "Completed Probability for Artificial Intelligence offered by Stanford University School of Engineering and Advanced Learning Algorithms by DeepLearning.AI"
+    },
     {
       "date": "April 2026",
       "content": "Completed Aspire Leadership Program funded by Harvard Business School."

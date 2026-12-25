@@ -6,11 +6,22 @@
       "title": "Voice Biometrics Authentication System",
       "category": "Bioinformatics",
       "date": "April 2026",
-      "description": "A MATLAB-based voice biometric system. Implements DSP preprocessing, MFCC feature extraction, and K-Means Vector Quantization with a custom GUI.",
+      "description": "Developed an open-set speaker identification system using 13 MFCC features and 16-centroid K-Means Vector Quantization models. Includes DSP preprocessing (pre-emphasis, normalization, silence trimming), threshold-based rejection of unknown speakers, and a custom GUI for enrollment, verification and signal visualization.",
       "technologies": ["MATLAB", "GUI", "Machine Learning", "DSP", "MFCC"],
       "github": "https://github.com/md-tasnimul-hassan/Voice-Authentication",
       "image": "/project_cover/voice_biometric_cover.png",
       "detailsLink": "/project_html/project-1.html"
+    },
+    {
+      "id": "project-0",
+      "title": "Automatic Star-Delta Starter with Thermal Overload Protection",
+      "category": "Industrial Control",
+      "date": "October 2026",
+      "description": "Designed and built a hardware-based Automatic Star–Delta Starter for three-phase induction motors to reduce inrush current (~5-7× rated) down to roughly one-third of direct-Delta starting. Engineered with classical relay-ladder logic, timer-controlled switching, reciprocal electrical interlocking, and integrated thermal overload protection—assembled on a DIN-rail panel with full visual status indication.",
+      "technologies": ["POWER ENGINEERING", "RELAY LOGIC", "MOTOR CONTROL", "ELECTRICAL SAFETY"],
+      "image": "/project_cover/motor_starter.jpg",
+      "link": "https://www.youtube.com/watch?v=qIbbbMbzGGI",
+      "detailsLink": "/project_html/motor.html"
     },
     {
       "id": "project-2",

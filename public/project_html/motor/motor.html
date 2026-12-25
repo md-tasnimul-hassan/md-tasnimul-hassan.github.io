@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Star–Delta Starter | Project Details</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-muted: #f3f4f6;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #111827;
+      --accent-hover: #27272a;
+      --pill-bg: #eef0f3;
+      --radius: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .back-link:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .topbar-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-meta strong {
+      color: var(--text-secondary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-desc {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 72ch;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: #374151;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .tag::before {
+      content: "</> ";
+      opacity: 0.55;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    /* Key Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Gallery */
+    .gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gallery-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-link {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-item.featured img {
+      aspect-ratio: 16 / 10;
+      max-height: 540px;
+      object-position: left center;
+    }
+
+    .gallery-item.landscape img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-item.portrait img {
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-item.contain img {
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      padding: 8px;
+      background: #f8f9fa;
+    }
+
+    .gallery-link:hover img {
+      transform: scale(1.02);
+    }
+
+    .gallery-item figcaption {
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-grow: 1;
+    }
+
+    .gallery-item figcaption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .gallery-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* PDF Sections */
+    .doc-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .doc-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .doc-body {
+      background: #e5e7eb;
+      padding: 12px;
+    }
+
+    .pdf-frame {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .pdf-report {
+      height: 82vh;
+      min-height: 620px;
+    }
+
+    .pdf-slides {
+      aspect-ratio: 16 / 9.8;
+      min-height: 440px;
+    }
+
+    .pdf-fallback {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .pdf-fallback p {
+      margin: 0 0 14px;
+    }
+
+    .mobile-note {
+      display: none;
+      margin: 0;
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #fafafa;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* Info Sections */
+    .section {
+      padding: 24px 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    ol.clean-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    ol.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    ol.clean-list strong {
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.88rem;
+    }
+
+    thead {
+      background: var(--surface-muted);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Role Note */
+    .role-note {
+      margin: 12px 0 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: #fafafa;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .role-note strong {
+      color: var(--text);
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .member {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+
+    .member .id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .member.highlight {
+      border-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px 48px;
+      }
+
+      .hero, .section {
+        padding: 20px 16px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .gallery-row-2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .gallery-row-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-item.featured img {
+        aspect-ratio: 4 / 3;
+        object-position: center;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .doc-header {
+        padding: 14px 16px;
+      }
+
+      .doc-body {
+        padding: 8px;
+      }
+
+      .pdf-report {
+        height: 62vh;
+        min-height: 400px;
+      }
+
+      .pdf-slides {
+        aspect-ratio: 16 / 10;
+        min-height: 240px;
+      }
+
+      .mobile-note {
+        display: block;
+      }
+
+      .actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <a class="back-link" href="index.html#projects">← Back to Portfolio</a>
+      <span class="topbar-meta">BUET • EEE 206 • Group 03 (C2)</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-meta">
+        <strong>Industrial Control &amp; Hardware</strong>
+        <span>•</span>
+        <span class="mono">September 2026</span>
+        <span>•</span>
+        <span class="mono">EEE 206 Lab</span>
+      </div>
+
+      <h1>Automatic Star–Delta Starter with Thermal Overload Protection</h1>
+
+      <p class="hero-desc">
+        A hardware-based reduced-voltage starter panel for three-phase squirrel-cage induction
+        motors. Reduces starting inrush current (typically 5–7× rated current) to roughly one-third
+        of direct-Delta starting using timer-controlled Star-to-Delta switching, reciprocal
+        electrical interlocking, and thermal overload protection.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Power Engineering</span>
+        <span class="tag">Industrial Control</span>
+        <span class="tag">Relay Logic</span>
+        <span class="tag">Motor Protection</span>
+        <span class="tag">Hardware</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=qIbbbMbzGGI" target="_blank" rel="noopener noreferrer">
+          ▶ Watch Demo Video
+        </a>
+        <a class="btn btn-outline" href="#gallery">Photos ↓</a>
+        <a class="btn btn-outline" href="#report">Report ↓</a>
+        <a class="btn btn-outline" href="#slides">Slides ↓</a>
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-label">Starting Current</div>
+        <div class="metric-value">≈ 1/3 Direct-Δ</div>
+        <div class="metric-sub">Phase voltage V<sub>L</sub>/√3</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Timer Range</div>
+        <div class="metric-value">0–30 sec</div>
+        <div class="metric-sub">ANLY AH3-2 ON-delay</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Contactor Rating</div>
+        <div class="metric-value">32 A / 11 kW</div>
+        <div class="metric-sub">AC-3 duty @ 415 V</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total Cost</div>
+        <div class="metric-value">5,000 BDT</div>
+        <div class="metric-sub">Locally sourced parts</div>
+      </div>
+    </section>
+
+    <!-- Hardware Gallery (all 9 exact filenames inside images/) -->
+    <section class="card section" id="gallery">
+      <div class="section-head">
+        <h2>Hardware Gallery</h2>
+        <span class="gallery-hint">Tap any photo to open full size ↗</span>
+      </div>
+
+      <div class="gallery-stack">
+        <!-- Row 1: Featured full panel overview -->
+        <figure class="gallery-item featured">
+          <a class="gallery-link" href="images/20260921_192409.jpg" target="_blank" rel="noopener noreferrer">
+            <img
+              src="images/20260921_192409.jpg"
+              alt="Complete Automatic Star–Delta Starter panel with LG/LS MCBs, three GMC-22 magnetic contactors, GTH-22 thermal overload relay, ANLY timer, and TB-2512L terminal block"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>
+            <span><strong>Complete Control Panel</strong> — Full DIN-rail layout with R-Y-B power &amp; black control wiring</span>
+            <span class="gallery-hint">Overview</span>
+          </figcaption>
+        </figure>
+
+        <!-- Row 2: Landscape MCB shots -->
+        <div class="gallery-row-2">
+          <figure class="gallery-item landscape">
+            <a class="gallery-link" href="images/20260921_191822%20(1).jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_191822%20(1).jpg"
+                alt="LG BKN C32 three-pole MCB and LS BKN C10 single-pole MCB (IEC 60898)"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>MCB Protection Stage</strong> — LG BKN C32 (power) &amp; LS BKN C10 (control)</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item landscape">
+            <a class="gallery-link" href="images/20260921_191828.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_191828.jpg"
+                alt="Bottom terminals of MCBs showing 1x2.5 RM power cables with red, yellow, and blue crimp lugs and control loop wires"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>MCB Terminations</strong> — 1×2.5 RM power cables with R-Y-B crimp lugs</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Rows 3 & 4: 6 portrait component close-ups -->
+        <div class="gallery-row-3">
+          <figure class="gallery-item portrait">
+            <a class="gallery-link" href="images/20260921_192420.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192420.jpg"
+                alt="Three LS GMC-22 magnetic contactors (Main, Star, Delta) with NO/NC auxiliary contacts 43/31 and 32/44"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>3× LS GMC-22 Contactors</strong> — Main, Star &amp; Delta with interlock aux contacts</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item portrait">
+            <a class="gallery-link" href="images/20260921_192431.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192431.jpg"
+                alt="GTH-22 thermal overload relay front view showing adjustment dial, TEST/RESET button, and 95-NC-96 / 97-NO-98 terminals"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>GTH-22 Relay (Front)</strong> — Trip dial, TEST/RESET &amp; 95–98 terminals</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item portrait">
+            <a class="gallery-link" href="images/20260921_192436.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192436.jpg"
+                alt="LS GTH-22/3 thermal overload relay side specification plate with control wires connected to NC 95-96"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>LS GTH-22/3 Ratings</strong> — IEC/EN 60947, NC 95–96 wired in control loop</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item portrait">
+            <a class="gallery-link" href="images/20260921_192446.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192446.jpg"
+                alt="ANLY AC 220V adjustable 0 to 30 second ON-delay timer relay dial"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>ANLY Timer Dial</strong> — Adjustable 0–30 s delay (AC 220 V)</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item portrait">
+            <a class="gallery-link" href="images/20260921_192458.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192458.jpg"
+                alt="ANLY AH3-2 8-pin octal timer relay side connection diagram rated AC 220V 5A"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>ANLY AH3-2 Pinout</strong> — 8-pin octal diagram (AC 220 V, 5 A)</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item contain">
+            <a class="gallery-link" href="images/20260921_192502.jpg" target="_blank" rel="noopener noreferrer">
+              <img
+                src="images/20260921_192502.jpg"
+                alt="TB-2512L 12-way 600V 25A screw-terminal barrier block wired with color-coded R-Y-B crimp lugs"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span><strong>TB-2512L Terminal Block</strong> — 12-way (600 V, 25 A) with R-Y-B lugs</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF 1: Final Project Report (root directory) -->
+    <section class="card" id="report">
+      <div class="doc-header">
+        <div>
+          <h2 class="doc-title">Final Project Report</h2>
+          <span class="doc-sub">Group-3_report.pdf • 12 pages</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline btn-sm" href="Group-3_report.pdf" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          <a class="btn btn-primary btn-sm" href="Group-3_report.pdf" download>Download ↓</a>
+        </div>
+      </div>
+      <div class="doc-body">
+        <object class="pdf-frame pdf-report" data="Group-3_report.pdf#view=FitH" type="application/pdf">
+          <div class="pdf-fallback">
+            <p>Your browser doesn't support inline PDF viewing.</p>
+            <div class="actions" style="justify-content:center;">
+              <a class="btn btn-primary btn-sm" href="Group-3_report.pdf" target="_blank" rel="noopener noreferrer">Open Report PDF ↗</a>
+              <a class="btn btn-outline btn-sm" href="Group-3_report.pdf" download>Download Report ↓</a>
+            </div>
+          </div>
+        </object>
+      </div>
+      <p class="mobile-note">On phones, tap <strong>Open ↗</strong> above for smooth fullscreen scrolling and pinch-to-zoom.</p>
+    </section>
+
+    <!-- PDF 2: Presentation Slides (root directory) -->
+    <section class="card" id="slides">
+      <div class="doc-header">
+        <div>
+          <h2 class="doc-title">Presentation Slides</h2>
+          <span class="doc-sub">Group-3_final.pdf • 16 slides</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline btn-sm" href="Group-3_final.pdf" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          <a class="btn btn-primary btn-sm" href="Group-3_final.pdf" download>Download ↓</a>
+        </div>
+      </div>
+      <div class="doc-body">
+        <object class="pdf-frame pdf-slides" data="Group-3_final.pdf#view=Fit" type="application/pdf">
+          <div class="pdf-fallback">
+            <p>Your browser doesn't support inline PDF viewing.</p>
+            <div class="actions" style="justify-content:center;">
+              <a class="btn btn-primary btn-sm" href="Group-3_final.pdf" target="_blank" rel="noopener noreferrer">Open Slides PDF ↗</a>
+              <a class="btn btn-outline btn-sm" href="Group-3_final.pdf" download>Download Slides ↓</a>
+            </div>
+          </div>
+        </object>
+      </div>
+      <p class="mobile-note">On phones, tap <strong>Open ↗</strong> above for smooth fullscreen slide viewing.</p>
+    </section>
+
+    <!-- Engineering Overview -->
+    <section class="card section">
+      <div class="two-col">
+        <div>
+          <h2>Control Logic &amp; Operation</h2>
+          <ol class="clean-list">
+            <li><strong>Start (Star Mode):</strong> Pressing Start energizes the Main and Star contactors together via a seal-in auxiliary contact on the Main contactor while starting the ON-delay timer.</li>
+            <li><strong>Automatic Transition:</strong> Once the preset delay (0–30 s) elapses, the timer opens the Star coil path and closes the Delta path for full-voltage running torque.</li>
+            <li><strong>Electrical Interlocking:</strong> NC auxiliary contacts of the Star and Delta contactors are cross-wired in series with each other's coils to prevent simultaneous closure and line-to-line short circuits.</li>
+            <li><strong>Overload Protection:</strong> Thermal overload relay NC contact (terminals 95–96) sits in series with the control loop to cut all contactors under sustained overcurrent.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Observations &amp; Future Work</h2>
+          <ol class="clean-list">
+            <li><strong>Verified Switching:</strong> Reliable Star-to-Delta transition at the set delay with zero observable overlap between Star and Delta contactors.</li>
+            <li><strong>Protection Tested:</strong> Lower starting current and mechanical kick compared to DOL starting; overload trip/reset and Stop tested cleanly.</li>
+            <li><strong>Limitations:</strong> Fixed 0–30 s electromechanical timer (wear/drift over time) and a brief switching transient unlike soft starters or VFDs.</li>
+            <li><strong>Future Extensions:</strong> PLC/microcontroller logic, CT/digital ammeter current display, and IoT remote monitoring for trip events.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Component Table -->
+    <section class="card section">
+      <h2>Hardware &amp; Component Specifications</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Model / Rating</th>
+              <th>Qty</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Magnetic Contactors</td>
+              <td class="mono">LS GMC-22 (AC-3, ~32 A / 11 kW @ 415 V)</td>
+              <td class="mono">3</td>
+              <td>Main, Star &amp; Delta switching with 43/31 &amp; 32/44 aux contacts</td>
+            </tr>
+            <tr>
+              <td>ON-Delay Timer Relay</td>
+              <td class="mono">ANLY AH3-2 (AC 220 V, 0–30 s, 5 A)</td>
+              <td class="mono">1</td>
+              <td>Timed Star → Delta transition on 8-pin octal base</td>
+            </tr>
+            <tr>
+              <td>Thermal Overload Relay</td>
+              <td class="mono">LS GTH-22/3 (IEC/EN 60947, NC 95–96)</td>
+              <td class="mono">1</td>
+              <td>Overcurrent, single-phase &amp; locked-rotor protection</td>
+            </tr>
+            <tr>
+              <td>Power MCB</td>
+              <td class="mono">LG BKN C32, 3-Pole (400 V~, 6000 A)</td>
+              <td class="mono">1</td>
+              <td>Incoming 3-phase power protection (IEC 60898)</td>
+            </tr>
+            <tr>
+              <td>Control MCB</td>
+              <td class="mono">LS BKN C10, 1-Pole (230/400 V~, 6000 A)</td>
+              <td class="mono">1</td>
+              <td>Independent control-circuit protection (IEC 60898)</td>
+            </tr>
+            <tr>
+              <td>Terminal Block</td>
+              <td class="mono">TB-2512L (12-way, 600 V, 25 A)</td>
+              <td class="mono">1</td>
+              <td>Power &amp; control wire distribution</td>
+            </tr>
+            <tr>
+              <td>Wiring &amp; UI</td>
+              <td class="mono">1×2.5 RM (450/750 V) + R/Y/G Lamps</td>
+              <td class="mono">1 set</td>
+              <td>Color-coded lugs, Start/Stop &amp; status feedback</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="card section">
+      <h2>Team &amp; Course Info</h2>
+      <p style="margin:0; font-size:0.92rem; color:var(--text-secondary);">
+        Department of Electrical and Electronic Engineering,
+        <strong>Bangladesh University of Engineering and Technology (BUET)</strong><br />
+        Course Instructors: <strong>Md. Hasib Ur Rashid</strong> (Assistant Professor) &amp;
+        <strong>Md. Mahadi Jaman</strong> (Part-Time Lecturer)
+      </p>
+
+      <div class="role-note">
+        <strong>My Role:</strong> Coordinated project planning, task division, and timelines while helping lead our 7-member team from component sourcing through final testing and documentation.
+      </div>
+
+      <div class="team-grid">
+        <div class="member"><span>Monem Tazuar Alve</span><span class="id">2306176</span></div>
+        <div class="member"><span>Kushal Roy</span><span class="id">2306177</span></div>
+        <div class="member"><span>Tanvir Ahmed</span><span class="id">2306178</span></div>
+        <div class="member"><span>Kazi Tashad Tonoy</span><span class="id">2306179</span></div>
+        <div class="member"><span>Swapneel Paul</span><span class="id">2306180</span></div>
+        <div class="member highlight"><span>Md. Tasnimul Hassan</span><span class="id">2306181</span></div>
+        <div class="member"><span>Ismail Hassan Shefat</span><span class="id">2306182</span></div>
+      </div>
+    </section>
+
+    <footer>
+      EEE 206 Final Project • Automatic Star–Delta Starter with Thermal Overload Protection • BUET
+    </footer>
+  </div>
+</body>
+</html>
