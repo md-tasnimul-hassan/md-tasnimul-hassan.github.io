@@ -3,11 +3,27 @@
   "description": "Professional certifications and courses I have completed.",
   "items": [
     {
+      "id": -1,
+      "title": "Probability for Artificial Intelligence",
+      "issuer": "Stanford University School of Engineering",
+      "date": "December 2026",
+      "url": "https://pai.stanford.edu/pai1/certificate/5ws2zf",
+      "image": "/certificates/prob_ai.png"
+    },
+    {
+      "id": 0,
+      "title": "Advanced Learning Algorithms",
+      "issuer": "DeepLearning.AI",
+      "date": "December 2026",
+      "url": "https://www.coursera.org/account/accomplishments/verify/QY4N0AZI05YR",
+      "image": "/certificates/advanced_algo.png"
+    },
+    {
       "id": 1,
       "title": "Supervised Machine Learning",
       "issuer": "DeepLearning.AI",
       "date": "November 2025",
-      "url": "https://www.coursera.org/account/accomplishments/certificate/A4K19KR29CIL",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A4K19KR29CIL",
       "image": "/certificates/coursera_ml.png"
     },
     {
